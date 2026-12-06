@@ -9,17 +9,17 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/8FjsQuqYf9sL21oX76rrAg)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/03_symmetric_encryption
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/symmetric_encryption_study
 - 책: 《리얼월드 암호학》 4장 인증 암호화
 - 소요 시간: 약 70분 (Part별로 끊어도 된다)
 
-![대칭 암호화 실습지 표제](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/title.png)
+![대칭 암호화 실습지 표제](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/title.png)
 
 ## 커닝 페이퍼
 
 계산하는 내내 펴 두는 표다. 실습지 맨 위에 있다.
 
-![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/cheatsheet.png)
+![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/cheatsheet.png)
 
 ## Part A. XOR 암호 (일회용 패드)
 
@@ -27,13 +27,13 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 
 ### 3-1. XOR로 암호화하고 복호화한다 `[직접 조작]`
 
-![공정 3-1: XOR로 암호화하고 복호화한다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-1.png)
+![공정 3-1: XOR로 암호화하고 복호화한다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-1.png)
 
 > **왜:** 키가 평문만큼 길고, 완전히 무작위이고, 한 번만 쓰이면 이 암호는 절대 깨지지 않는다(일회용 패드). 문제는 그 세 조건이다.
 
 ### 3-2. 키를 재사용하면 무엇이 새는지 본다 `[공격자 역할]`
 
-![공정 3-2: 키를 재사용하면 무엇이 새는지 본다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-2.png)
+![공정 3-2: 키를 재사용하면 무엇이 새는지 본다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-2.png)
 
 > **왜:** 한쪽 평문을 알거나 짐작하면 다른 쪽이 바로 나온다. 3-8의 CTR 모드에서 논스를 재사용하면 정확히 이 일이 벌어진다.
 
@@ -43,19 +43,19 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 
 ### 3-3. 라운드 키 3개를 만든다 `[직접 조작]`
 
-![공정 3-3: 라운드 키 3개를 만든다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-3.png)
+![공정 3-3: 라운드 키 3개를 만든다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-3.png)
 
 > **왜:** AES도 키 하나를 키 스케줄로 늘려 라운드마다 다른 키를 쓴다.
 
 ### 3-4. 한 블록을 암호화한다 `[직접 조작]`
 
-![공정 3-4: 한 블록을 암호화한다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-4.png)
+![공정 3-4: 한 블록을 암호화한다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-4.png)
 
 > **왜:** 키 더하기 → 치환 → 섞기의 반복. AES의 AddRoundKey → SubBytes → ShiftRows/MixColumns와 같은 뼈대다(SP 네트워크).
 
 ### 3-5. 거꾸로 돌려 복호화한다 `[직접 조작]`
 
-![공정 3-5: 거꾸로 돌려 복호화한다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-5.png)
+![공정 3-5: 거꾸로 돌려 복호화한다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-5.png)
 
 > **왜:** 해시(01 모듈)는 일부러 되돌릴 수 없게 만들었고, 암호는 키가 있으면 되돌릴 수 있게 만든다.
 
@@ -65,23 +65,23 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 
 ### 3-6. ECB: 블록마다 따로 암호화한다 `[직접 조작]`
 
-![공정 3-6: ECB: 블록마다 따로 암호화한다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-6.png)
+![공정 3-6: ECB: 블록마다 따로 암호화한다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-6.png)
 
 > **왜:** DAY 04에서 ECB로 암호화한 그림의 윤곽이 보이던 이유다.
 
 ### 3-7. CBC: 앞 암호문을 섞어 넣는다 `[직접 조작]`
 
-![공정 3-7: CBC: 앞 암호문을 섞어 넣는다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-7.png)
+![공정 3-7: CBC: 앞 암호문을 섞어 넣는다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-7.png)
 
 ### 3-8. CTR: 블록 암호로 키 스트림을 만든다 `[직접 조작]`
 
-![공정 3-8: CTR: 블록 암호로 키 스트림을 만든다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-8.png)
+![공정 3-8: CTR: 블록 암호로 키 스트림을 만든다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-8.png)
 
 > **왜:** CTR은 블록 암호를 XOR 암호의 키 생성기로 쓴다. 같은 키에 같은 논스를 다시 쓰면 키 스트림이 같아져 3-2의 키 재사용과 똑같이 깨진다. AES-GCM의 암호화 부분이 이 CTR이다.
 
 ### 3-9. CBC 암호문을 키 없이 조작한다 `[공격자 역할]`
 
-![공정 3-9: CBC 암호문을 키 없이 조작한다](https://raw.githubusercontent.com/JimProKing/03_symmetric_encryption/main/img/step_3-9.png)
+![공정 3-9: CBC 암호문을 키 없이 조작한다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-9.png)
 
 > **왜:** 암호화는 기밀성만 준다. 변조를 막으려면 MAC을 함께 써야 하고(02 모듈), 그 둘을 한 번에 묶은 것이 AEAD다(DAY 05).
 
@@ -217,4 +217,4 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/8FjsQuqYf9sL21oX76rrAg)
-- 실습지와 설명서 원본: https://github.com/JimProKing/03_symmetric_encryption
+- 실습지와 설명서 원본: https://github.com/JimProKing/symmetric_encryption_study
