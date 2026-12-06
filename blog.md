@@ -88,7 +88,7 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 
 ## 코드로 검산하기 (주피터 노트북)
 
-손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
 
 - **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)**
 - [깃허브에서 보기](https://github.com/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)
