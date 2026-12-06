@@ -9,7 +9,8 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/8FjsQuqYf9sL21oX76rrAg)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/symmetric_encryption_study
+- **[▶ Colab에서 검산 노트북 실행](https://colab.research.google.com/github/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)** (손으로 푼 값을 코드로 확인)
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`, 노트북 `practice.ipynb`): https://github.com/JimProKing/symmetric_encryption_study
 - 책: 《리얼월드 암호학》 4장 인증 암호화
 - 소요 시간: 약 70분 (Part별로 끊어도 된다)
 
@@ -84,6 +85,24 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 ![공정 3-9: CBC 암호문을 키 없이 조작한다](https://raw.githubusercontent.com/JimProKing/symmetric_encryption_study/main/img/step_3-9.png)
 
 > **왜:** 암호화는 기밀성만 준다. 변조를 막으려면 MAC을 함께 써야 하고(02 모듈), 그 둘을 한 번에 묶은 것이 AEAD다(DAY 05).
+
+## 코드로 검산하기 (주피터 노트북)
+
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+
+- **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)**
+- [깃허브에서 보기](https://github.com/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)
+
+노트북 차례:
+
+- 0. 장난감 블록 암호 TB8 정의
+- 1. XOR 암호와 키 재사용 (공정 3-1, 3-2)
+- 2. 라운드 키와 한 블록 (공정 3-3 ~ 3-5)
+- 3. ECB, CBC, CTR (공정 3-6 ~ 3-8)
+- 4. CBC 비트 뒤집기 (공정 3-9)
+- 5. 손 실습에 없던 것 두 가지
+- 6. 진짜와 비교: AES
+- 7. 직접 해 보기
 
 ## 장난감과 진짜의 차이
 
@@ -217,4 +236,5 @@ DAY 04에서는 AES-ECB의 세 블록이 똑같이 나오는 것과, CBC의 IV�
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/8FjsQuqYf9sL21oX76rrAg)
-- 실습지와 설명서 원본: https://github.com/JimProKing/symmetric_encryption_study
+- 검산 노트북: [Colab에서 실행](https://colab.research.google.com/github/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)
+- 실습지, 설명서, 노트북 원본: https://github.com/JimProKing/symmetric_encryption_study

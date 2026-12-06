@@ -4,6 +4,8 @@ XOR 암호에서 출발해 8비트 블록 암호를 손으로 돌리고, ECB·CB
 
 **[▶ 브라우저에서 실습지 바로 열기](https://claude.ai/artifact/8FjsQuqYf9sL21oX76rrAg)** — 설치 없이 빈칸에 입력하면 바로 채점된다.
 
+**[▶ Colab에서 검산 노트북 실행](https://colab.research.google.com/github/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)** — 손으로 푼 값을 Python으로 확인하고 값을 바꿔 실험한다.
+
 아래는 그 실습지를 위에서부터 차례로 자른 것이다. 공정마다 접힌 체크포인트에 정답이 있다. 숫자는 손으로 계산할 수 있게 8비트 또는 두 자리 수로 줄였다. 실제 보안에 쓸 수 없는 학습용 장난감이다.
 
 - 책: 《리얼월드 암호학》 4장 인증 암호화
@@ -211,6 +213,24 @@ XOR 암호에서 출발해 8비트 블록 암호를 손으로 돌리고, ECB·CB
 
 > **왜:** 암호화는 기밀성만 준다. 변조를 막으려면 MAC을 함께 써야 하고(02 모듈), 그 둘을 한 번에 묶은 것이 AEAD다(DAY 05).
 
+## 코드로 검산하기 (주피터 노트북)
+
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+
+- **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)**
+- [깃허브에서 보기](https://github.com/JimProKing/symmetric_encryption_study/blob/main/practice.ipynb)
+
+노트북 차례:
+
+- 0. 장난감 블록 암호 TB8 정의
+- 1. XOR 암호와 키 재사용 (공정 3-1, 3-2)
+- 2. 라운드 키와 한 블록 (공정 3-3 ~ 3-5)
+- 3. ECB, CBC, CTR (공정 3-6 ~ 3-8)
+- 4. CBC 비트 뒤집기 (공정 3-9)
+- 5. 손 실습에 없던 것 두 가지
+- 6. 진짜와 비교: AES
+- 7. 직접 해 보기
+
 ## 장난감과 진짜의 차이
 
 | | 이 실습 (장난감) | 실제 | 같은 점 |
@@ -237,6 +257,7 @@ XOR 암호에서 출발해 8비트 블록 암호를 손으로 돌리고, ECB·CB
 |---|---|
 | [브라우저 실습지](https://claude.ai/artifact/8FjsQuqYf9sL21oX76rrAg) | 빈칸에 입력하면 바로 채점되는 온라인 실습지 |
 | [`worksheet.html`](worksheet.html) | 같은 실습지의 원본. 내려받아 브라우저로 열면 A4로 인쇄할 수 있다 |
+| [`practice.ipynb`](practice.ipynb) | 검산·실험용 주피터 노트북. 실행 결과 포함 |
 | [`guide.md`](guide.md) | 글로 된 설명서. 공정별 할 일, 체크포인트, 안 맞을 때 조치, 해설 |
 | [`blog.md`](blog.md) | 블로그 게시용 본문 |
 | `img/` | 이 문서와 블로그 글에 쓰는 실습지 그림 |
